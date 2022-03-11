@@ -3,11 +3,13 @@ Alright, so this is kinda prone to issues do to the fact that I can't seem to ke
 ```js
 let token = client.get_token();
 let userid = client.get_userid(token);
+let user = User;
 
 client.on_message = function(message, token){
   if (message.author.id == userid){
-    if (message.content.trim() == "ping"){
-      client.send_message("pong!", message.channel_id, token);
+    if (message.content.trim() == "enable super dark"){
+      user.experimental.enable_amoled_dark();
+      client.send_message("enabled super dark mode!", message.channel_id, token);
     }
   }
 }
