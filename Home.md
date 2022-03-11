@@ -14,3 +14,5 @@ client.on_message = function(message, token){
 
 client.run(token);
 ```
+## More Documentation
+Check [here](https://github.com/13-05/discord.js-pure/wiki/Functions) for all functions included in this lib and their use cases!
