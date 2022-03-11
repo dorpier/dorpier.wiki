@@ -42,4 +42,8 @@ enables staff stuff in settings. credit: https://gist.github.com/MPThLee/3ccb554
 ```js
 allow_nsfw()
 ```
+```js
+enable_amoled_dark()
+```
+enables an amoled dark theme port for pc!
 allows access to nsfw channels on a below 18yo age acc.
