@@ -38,4 +38,4 @@ user.experimental.<EXPERIMENTALFUNCTIONNAMEHERE>();
 ```js
 enable_staff()
 ```
-enables staff stuff. credit: https://gist.github.com/MPThLee/3ccb554b9d882abc6313330e38e5dfaa
+enables staff stuff in settings. credit: https://gist.github.com/MPThLee/3ccb554b9d882abc6313330e38e5dfaa
