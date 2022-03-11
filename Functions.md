@@ -1,5 +1,13 @@
 # All Functions Included In Discord.JS-Pure
-## Stable
+## Event Logging
+```js
+let discord = Discord;
+discord.library_event_logging.true(); // enables event logging (messy console due to many console.logs)
+discord.library_event_logging.false(); // disables event logging (slightly cleaner console due to way less console.logs)
+```
+If you've worked with Discum in python before, you likely know the `log=True` thing you declare when you declare the client variable and token. Well, this is kinda similar, but doesn't log as many events and mainly just logs events initiated by the library/the process of events.
+
+## Stable Functions
 ```js
 client.get_token();
 ```
@@ -31,19 +39,20 @@ alright, this is a pretty important & weird function. it doesnt look like the ot
 TL;DR: experimental functions are funcs that are either only client-side or don't currently work
 All experimental functions are part of the `User.experimental` object. Usage below:
 ```js
-let user = User;
-user.experimental.<EXPERIMENTALFUNCTIONNAMEHERE>();
+let discord = Discord;
+discord.experimental.EXPERIMENTAL_FUNCTION_NAME_HERE.enable(); // to enable
+discord.experimental.EXPERIMENTAL_FUNCTION_NAME_HERE.disable(); // to disable!
 ```
 ### All Experimental Functions
 ```js
-enable_staff()
+staff_mode
 ```
 enables staff stuff in settings. credit: https://gist.github.com/MPThLee/3ccb554b9d882abc6313330e38e5dfaa
 ```js
-allow_nsfw()
+nsfw_allowed
 ```
 gives access to nsfw channels on an account whose known age is < 18.
 ```js
-enable_amoled_dark()
+amoled_dark_mode
 ```
 enables an amoled dark theme port for pc!
