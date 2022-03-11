@@ -39,3 +39,7 @@ user.experimental.<EXPERIMENTALFUNCTIONNAMEHERE>();
 enable_staff()
 ```
 enables staff stuff in settings. credit: https://gist.github.com/MPThLee/3ccb554b9d882abc6313330e38e5dfaa
+```js
+allow_nsfw()
+```
+allows access to nsfw channels on a below 18yo age acc.
