@@ -1,13 +1,16 @@
-# Usage & Explanations
-to send a message:
+# Making Your First Selfbot!
+Alright, so this is kinda prone to issues do to the fact that I can't seem to keep up a heartbeat connection to Discord's gateway, but if you keep sending commands to the selfbot it'll respond and stay alive. Here's some example code (paste this in the console after pasting [the minified library](https://raw.githubusercontent.com/13-05/discord.js-pure/main/inspect-console/minified.js)):
 ```js
-client.send_message("message", "124124124", "LSDKFJsdflkS-LSKDf.kjsdUHJLdf"); // you send messages with this in the format of message (str), channelid (str), and token (str).
+let token = client.get_token();
+let userid = client.get_userid(token);
+
+client.on_message = function(message, token){
+  if (message.author.id == userid){
+    if (message.content.trim() == "ping"){
+      client.send_message("pong!", message.channel_id, token);
+    }
+  }
+}
+
+client.run(token);
 ```
-
-to spam a message:
-
-```js
-client.spam_message("message", 69, "124124123", "SDFKLdjfm.SDJF-KLSDFJl.LSKDFJLSDK-sdkj"); //you spam messages with this in the format of message (str), amount (int), channelid (str), and token (str).
-```
-
-In each API interaction the token is present, and so each function like `client.send_message();` REQUIRES a token to be provided, or else the API responds with `401; Unauthorized.` which means we can't send a message.
