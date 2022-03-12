@@ -60,3 +60,14 @@ enables an amoled dark theme port for pc!
 silent_typing
 ```
 stops other users from seeing that you're typing while you type!
+
+## Discord Module Editing & Access
+The below function can be used to edit Discord default modules (after you inject the [minified version of this library](https://raw.githubusercontent.com/13-05/discord.js-pure/main/inspect-console/minified.js)!):
+```js
+Discord.experimental.find_module("MODULENAME").MODULEPROPERTY();
+```
+An example:
+```js
+Discord.experimental.find_module("getToken").getToken(); // discord default module and function to return token, likely used in gateways and such...
+```
+This function accesses the `getToken` default Discord module and runs the `getToken();` function inside that module. This works for every module, and is how many of the `Discord.experimental` functions work!
