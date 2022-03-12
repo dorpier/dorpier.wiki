@@ -1,4 +1,7 @@
-# TOC
+# NOTE
+To use this library, you must first copy it from [HERE](https://raw.githubusercontent.com/13-05/discord.js-pure/main/inspect-console/minified.js) and paste it into your inspect element console, on the Discord page. After that, everything will work.
+
+## TOC
 Everything important about this lib.
 - [First Selfbot](https://github.com/13-05/discord.js-pure/wiki#making-your-first-selfbot)
 - [Event Logging](https://github.com/13-05/discord.js-pure/wiki/Functions#event-logging)
