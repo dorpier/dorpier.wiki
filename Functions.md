@@ -56,3 +56,7 @@ gives access to nsfw channels on an account whose known age is < 18.
 amoled_dark_mode
 ```
 enables an amoled dark theme port for pc!
+```js
+silent_typing
+```
+stops other users from seeing that you're typing while you type!
