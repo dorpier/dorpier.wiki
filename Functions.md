@@ -60,6 +60,10 @@ enables an amoled dark theme port for pc!
 silent_typing
 ```
 stops other users from seeing that you're typing while you type!
+```js
+disable_discord_tracking
+```
+stops discord from posting to `/track` and `/science` with your userdata! ofc doesnt disable *all* tracking discord does, but disables whichever ones it uses the most.
 
 ## Discord Module Editing & Access
 The below function can be used to edit Discord default modules (after you inject the [minified version of this library](https://raw.githubusercontent.com/13-05/discord.js-pure/main/inspect-console/minified.js)!):
