@@ -76,3 +76,20 @@ An example:
 Discord.experimental.find_module.by_display_name("getToken").getToken(); // discord default module and function to return token, likely used in gateways and such...
 ```
 This function accesses the `getToken` default Discord module by its name and runs the `getToken();` function inside that module. This works for every module, and is how many of the `Discord.experimental` functions work!
+
+## Sending Messages As Clyde...
+Alright, so there's a builtin function to do this, *though*, it doesn't let you send Clyde embeds ~~yet~~ and probably never will. So, here's how you can send Clyde messages n stuff.
+
+Sending a normal, "text" message:
+```js
+Discord.experimental.send_clyde_message("yay im a text-based message weow bro");
+```
+
+Sending a message with embeds:
+```js
+Discord.experimental.find_module.by_display_name('sendBotMessage').sendBotMessage(Discord.experimental.find_module.by_display_name('getLastSelectedChannelId', 'getChannelId').getChannelId(),"",[{"title":"title","description":"description here","color":"11111111111111111111111"}]) // no clue what system discord uses for their colors lmfao, i just typed numbers until i got (based) red.
+```
+
+###### soo yea
+
+###### lord i need to document way more webpack modules
