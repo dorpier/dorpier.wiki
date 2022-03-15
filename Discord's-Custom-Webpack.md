@@ -1,6 +1,6 @@
 # Discord Webpack Docs
 Alright, so discord has like, tons of custom modules n stuff. This is the documentation of most of them (documented by usability with this library).
-###### How'd i get these? Well, get betterdiscord and enable devtools and type `BdApi.findAllModules(()=>true);` to send the list of all funcs/webpack stuff ez
+#### NOTE: Although I hope to get to most of the functions and webpack modules, it's highly unlikely I'll get to new, undiscovered ones. If you're wondering about how to do something or a certain module, many of the people over at [BetterDiscord](https://discord.com/invite/0Tmfo5ZbORCRqbAd) know how Discord's webpack works, so feel free to reach out to them for help.
 
 ## Irrelevant Weirdly-CamelCased Funcs?
 ```js
