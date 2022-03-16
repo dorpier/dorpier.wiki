@@ -10,7 +10,7 @@ If you've worked with Discum in python before, you likely know the `log=True` th
 ```js
 client.get_token();
 ```
-gets the current session's token from localStorage.
+gets the current session's token; has two fallbacks if a `localStorage` grab doesnt work, so this function basically always works.
 ```js
 await client.get_userid('tokenhere');
 ```
