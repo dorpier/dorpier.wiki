@@ -1,9 +1,8 @@
 # All Functions Included In Discord.JS-Pure
-## Event Logging
+## Event Logging (enabled by default)
 ```js
-let discord = Discord;
-discord.library_event_logging.true(); // enables event logging (messy console due to many console.logs)
-discord.library_event_logging.false(); // disables event logging (slightly cleaner console due to way less console.logs)
+Discord.Logger.enable(); // enables event logging (messy console due to many console.logs)
+Discord.Logger.disable(); // disables event logging (slightly cleaner console due to way less console.logs)
 ```
 If you've worked with Discum in python before, you likely know the `log=True` thing you declare when you declare the client variable and token. Well, this is kinda similar, but doesn't log as many events and mainly just logs events initiated by the library/the process of events.
 
@@ -13,11 +12,11 @@ client.get_token();
 ```
 gets the current session's token from localStorage.
 ```js
-client.get_userid('tokenhere');
+await client.get_userid('tokenhere');
 ```
-gets the userid of a certain token; base64 decodes the first segment (before first period).
+gets the userid of a certain token; makes a get request to `...@me...` and returns the token. note that it's an async function due to it being a web request and futures exist and stuff
 ```js
-client.send_message("message ez", CHANNELID, 'token'); // 'token' can be a variable, ex: let token = client.get_token(); client.send_message("owo, CHANNELID, token); etc
+client.send_message("message ez", CHANNELID, 'token'); // 'token' can be a variable, ex: let token = client.get_token(); client.send_message("owo", CHANNELID, token); etc
 ```
 sends a message in a guild's channel (doesn't work in dms or group messages, currently)
 ```js
