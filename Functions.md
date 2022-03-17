@@ -35,6 +35,9 @@ client.on_message = function(message, token) {
 alright, this is a pretty important & weird function. it doesnt look like the others, and it won't. you can call things like `message.content`, though you should run `message.content.trim();` to get accurate message content due to discord whitespacing and such. also, say `message.channel_id` for a channelid. check the [example](https://github.com/13-05/discord.js-pure#example-code) for example usage of this function.
 
 ## Experimental
+NOTE: to use any of this, you gotta copy the code from [here](https://raw.githubusercontent.com/13-05/discord.js-pure/main/inspect-console/minified.js) and then paste it into your inspect element console. After that, all the stuff should work.
+
+
 TL;DR: experimental functions are funcs that are either only client-side or don't currently work.
 
 
