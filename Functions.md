@@ -24,9 +24,9 @@ client.delete_message(message_obj, 'token'); // deletes a message, works best in
 ```
 deletes a message (doesn't work if you don't have sufficient permissions!)
 ```js
-client.run('token');
+client.run('token', SOCKET_LOGGING=false);
 ```
-runs the selfbot; make sure to have the below code before you try and run the selfbot so it'll actually respond!
+the `token` argument is require, the `SOCKET_LOGGING` argument is optional. defaults to false. this function runs the selfbot; make sure to have the below code before you try and run the selfbot so it'll actually respond!
 ```js
 client.on_message = function(message, token) {
   // code here...
