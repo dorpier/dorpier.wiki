@@ -91,7 +91,7 @@ Discord.experimental.send_clyde_message("yay im a text-based message weow bro");
 
 Sending a message with embeds:
 ```js
-Discord.find_module.by_display_name('sendBotMessage').sendBotMessage(Discord.experimental.find_module.by_display_name('getLastSelectedChannelId', 'getChannelId').getChannelId(),"",[{"title":"title","description":"description here","color":"11111111111111111111111"}]) // no clue what system discord uses for their colors lmfao, i just typed numbers until i got (based) red.
+Discord.find_module.by_display_name('sendBotMessage').sendBotMessage(Discord.find_module.by_display_name('getLastSelectedChannelId', 'getChannelId').getChannelId(),"",[{"title":"title","description":"description here","color":"11111111111111111111111"}]) // no clue what system discord uses for their colors lmfao, i just typed numbers until i got (based) red.
 ```
 
 ###### soo yea
