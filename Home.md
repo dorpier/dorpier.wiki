@@ -37,6 +37,8 @@ client.on_message = async function(message) {
     await client.send_message("pong!", message.channel_id);
   }
 }
+
+client.run();
 ```
 ## More Documentation
 Check [here](https://github.com/13-05/discord.js-pure/wiki/Functions) for all functions included in this lib and their use cases!
