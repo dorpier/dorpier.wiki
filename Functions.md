@@ -9,7 +9,7 @@ If you've worked with Discum in python before, you likely know the `log=True` th
 
 ## Stable Functions
 ```js
-client.get_token();
+await client.get_token();
 ```
 gets the current session's token; has two fallbacks if a `localStorage` grab doesnt work, so this function basically always works.
 ```js
@@ -19,24 +19,30 @@ gets the userid (optional argument of token string); makes a get request to `...
 ```js
 client.send_message("message ez", CHANNELID); 
 ```
-sends a message in a guild's channel (doesn't work in dms or group messages, currently)
+sends a message in a guild's channel (doesn't work in dms or group messages, currently. also, if you're sending the message with the on_message event, you can just say message.channel_id for the channelid var)
 ```js
-client.delete_message(message_obj); // deletes a message, works best in the client.on_message() event so you can say `client.delete_message(message, 'token');` ykyk
+client.delete_message(message_obj); // deletes a message, works best in the client.on_message() event so you can say `client.delete_message(message);` ykyk
 ```
 deletes a message (doesn't work if you don't have sufficient permissions!)
 ```js
 client.run('token', SOCKET_LOGGING=false);
 ```
-the `token` argument is optional, as well as the `SOCKET_LOGGING` one. the token defaults to your token, and the socket logging to false. this function runs the selfbot; make sure to have the below code before you try and run the selfbot so it'll actually respond!
+the `token` argument is optional, as well as the `SOCKET_LOGGING` one. the token defaults to your token, and the socket logging to false. this function runs the selfbot; make sure to have the below code before you try and run the selfbot so it'll actually respond! (usually you can just say client.run(); if you have the `client.token` defined as `await client.get_token();`
 ```js
-client.on_message = function(message) {
+client.on_message = async function(message) {
   // code here...
 }
 ```
-alright, this is a pretty important & weird function. it doesnt look like the others, and it won't. you can call things like `message.content`, though you should run `message.content.trim();` to get accurate message content due to discord whitespacing and such. also, say `message.channel_id` for a channelid. check the [example](https://github.com/13-05/discord.js-pure#example-code) for example usage of this function.
+on message event; the code inside the function is ran when a message sends.
+```js
+client.on_ready = async function() {
+  // code here...
+}
+```
+onready event; the code inside the function is ran when the selfbot's ready.
 
 ## Experimental
-NOTE: to use any of this, you gotta copy the code from [here](https://raw.githubusercontent.com/13-05/discord.js-pure/main/inspect-console/minified.js) and then paste it into your inspect element console. After that, all the stuff should work.
+*see [note](https://github.com/13-05/discord.js-pure/wiki#note)
 
 
 TL;DR: experimental functions are funcs that are either only client-side or don't currently work.
