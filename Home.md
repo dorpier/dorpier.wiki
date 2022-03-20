@@ -11,21 +11,32 @@ Everything important about this lib.
 - [Discord Webpack Docs](https://github.com/13-05/discord.js-pure/wiki/Discord's-Custom-Webpack#discord-webpack-docs)
 
 ## Making Your First Selfbot!
-Alright, so this is kinda prone to issues do to the fact that I can't seem to keep up a heartbeat connection to Discord's gateway, but if you keep sending commands to the selfbot it'll respond and stay alive. Here's some example code (paste this in the console after pasting [the minified library](https://raw.githubusercontent.com/13-05/discord.js-pure/main/inspect-console/minified.js)):
-```js
-var userid = await client.get_userid();
-let discord = Discord;
+~~Alright, so this is kinda prone to issues do to the fact that I can't seem to keep up a heartbeat connection to Discord's gateway, but if you keep sending commands to the selfbot it'll respond and stay alive. Here's some example code (paste this in the console after pasting [the minified library](https://raw.githubusercontent.com/13-05/discord.js-pure/main/inspect-console/minified.js)):~~
 
-client.on_message = function(message){
-  if (message.author.id == userid){
-    if (message.content.trim() == "enable super dark"){
-      discord.experimental.amoled_dark_mode.enable();
-      client.send_message("enabled super dark mode!", message.channel_id);
-    }
-  }
+Got heartbeating working with the help of L, so, as of Discord.JS-Pure_v2, this is a great way to make use of this lib!
+```js
+/* required for the selfbot to run */
+client.token = await client.get_token();
+let token = client.token;
+client.user = await client.get_current_user(client.token);
+
+
+/* actual code now */
+let userid = await client.get_userid();
+let PREFIX = "?"; // prefixes are recommended
+
+client.on_ready = async function() {
+  Discord.Logger.Log(`Selfbot's up and running on ${client.user}! Prefix is ${PREFIX}`);
+  window.alert(`Selfbot's up and running on ${client.user}! Prefix is ${PREFIX}`); /* if you don't have the console open */
 }
 
-client.run();
+client.on_message = async function(message) {
+  if (message.author.id != userid) { return; }
+
+  if (message.content.trim() == `${PREFIX}ping`) { // `.trim()` is required, or else the checking won't be accurately done.
+    await client.send_message("pong!", message.channel_id);
+  }
+}
 ```
 ## More Documentation
 Check [here](https://github.com/13-05/discord.js-pure/wiki/Functions) for all functions included in this lib and their use cases!
