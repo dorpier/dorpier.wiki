@@ -1,4 +1,5 @@
 # All Functions Included In Discord.JS-Pure
+*see [note](https://github.com/13-05/discord.js-pure/wiki#note)
 ## Event Logging (enabled by default)
 ```js
 Discord.Logger.enable(); // enables event logging (messy console due to many console.logs)
