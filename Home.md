@@ -13,7 +13,7 @@ Everything important about this lib.
 ## Making Your First Selfbot!
 ~~Alright, so this is kinda prone to issues do to the fact that I can't seem to keep up a heartbeat connection to Discord's gateway, but if you keep sending commands to the selfbot it'll respond and stay alive. Here's some example code (paste this in the console after pasting [the minified library](https://raw.githubusercontent.com/13-05/discord.js-pure/main/inspect-console/minified.js)):~~
 
-Got heartbeating working with the help of L, so, as of Discord.JS-Pure_v2, this is a great way to make use of this lib!
+Got heartbeating working with the help of [L](https://github.com/L5050), so, as of Discord.JS-Pure_v2, this is a great way to make use of this lib!
 ```js
 /* required for the selfbot to run */
 client.token = await client.get_token();
