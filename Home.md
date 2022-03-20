@@ -1,3 +1,5 @@
+*know some parts of these docs aren't up to date, if you're not sure how to use the lib just try to learn from the [examples](https://github.com/13-05/discord.js-pure/tree/main/examples).
+
 # NOTE
 To use this library, you must first copy it from [HERE](https://raw.githubusercontent.com/13-05/discord.js-pure/main/inspect-console/minified.js) and paste it into your inspect element console, on the Discord page. After that, everything will work.
 
