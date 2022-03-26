@@ -76,7 +76,7 @@ disable_discord_tracking
 ```
 stops discord from posting to `/track` and `/science` with your userdata! ofc doesnt disable *all* tracking discord does, but disables whichever ones it uses the most.
 ```js
-send_clientside_message
+send_client_side_message
 ```
 sends a discord message that only you can see
 
