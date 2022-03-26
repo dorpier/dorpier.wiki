@@ -66,7 +66,7 @@ gives access to nsfw channels on an account whose known age is < 18.
 ```js
 amoled_dark_mode
 ```
-enables an amoled dark theme port for pc!
+enables an amoled dark theme port for pc! (CREDIT: [LuckFire's AmoledCORD](https://github.com/LuckFire/amoled-cord))
 ```js
 silent_typing
 ```
