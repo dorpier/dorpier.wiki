@@ -75,6 +75,10 @@ stops other users from seeing that you're typing while you type!
 disable_discord_tracking
 ```
 stops discord from posting to `/track` and `/science` with your userdata! ofc doesnt disable *all* tracking discord does, but disables whichever ones it uses the most.
+```js
+send_clientside_message
+```
+sends a discord message that only you can see
 
 ## Discord Module Editing & Access
 The below function can be used to edit Discord default modules (after you inject the [minified version of this library](https://raw.githubusercontent.com/13-05/discord.js-pure/main/inspect-console/minified.js)!):
@@ -84,7 +88,7 @@ Discord.find_module.BY_WHAT("MODULENAME").MODULEPROPERTY();
 `BY_WHAT` should be replaced with either `by_props` or `by_display_name`; if one returns undefined, try the other. if both return undefined, the module doesnt exist.
 An example:
 ```js
-Discord.find_module.by_display_name("getToken").getToken(); // discord default module and function to return token, likely used in gateways and such...
+Discord.find_module.by_props("getToken").getToken(); // discord default module and function to return token, likely used in gateways and such...
 ```
 This function accesses the `getToken` default Discord module by its name and runs the `getToken();` function inside that module. This works for every module, and is how many of the `Discord.experimental` functions work!
 
