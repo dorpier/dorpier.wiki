@@ -1,110 +1,129 @@
-# All Functions Included In Discord.JS-Pure
-*see [note](https://github.com/13-05/discord.js-pure/wiki#note)
-## Event Logging (enabled by default)
-```js
-Discord.Logger.enable(); // enables event logging (messy console due to many console.logs)
-Discord.Logger.disable(); // disables event logging (slightly cleaner console due to way less console.logs)
-```
-If you've worked with Discum in python before, you likely know the `log=True` thing you declare when you declare the client variable and token. Well, this is kinda similar, but doesn't log as many events and mainly just logs events initiated by the library/the process of events.
+# All Functions Included in Discord.JS-Pure
+*see [note](https://github.com/13-05/discord.js-pure/wiki#note) before trying any of these.
 
-## Stable Functions
+## "Discord" Object
+```js
+Discord.portal.link(HOST_CHANNEL_ID_str, HOOK_CHANNEL_ID_str, WEBHOOK_URL_str, YOUR_TOKEN_str, YOUR_USERID_str);
+```
+Binds/bridges two Discord channels; if you send messages in the `HOOK_CHANNEL`, they send to the `HOST_CHANNEL`, and messages sent from the `HOST_CHANNEL` are received in the `HOOK_CHANNEL`, using webhooks.
+
+```js
+Discord.random(MIN_int, MAX_int);
+```
+Shorthand for `Math.floor(Math.random() * (max_int - min_int)) + min_int;`; finds a random number in the range of the supplied minimum and maximum.
+
+```js
+Discord.get_rand_useragent();
+```
+Generates a random browser User-Agent; used internally by Discord.JS-Pure's functions.
+
+```js
+Discord.sleep(milliseconds);
+```
+Shorthand program sleep command similar to Python's `time.sleep(ms);`
+
+```js
+Discord.Logger.enable();
+```
+Enables the prebuilt Discord.JS-Pure logger.
+
+```js
+Discord.Logger.disable();
+```
+Disables the prebuilt Discord.JS-Pure logger.
+
+```js
+Discord.Logger.Log(MESSAGE_str);
+```
+Logs a certain message with the prefix `[Discord.JS-Pure] (LOGGER)` (the prefix is red, logged text isn't). Used internally many times to log events in Discord.JS-Pure's prebuilt functions.
+
+```js
+Discord.find_module.by_display_name(MODULENAME_str);
+```
+Finds a Discord webpack module by its display name. Similar to the BetterDiscord API command to find a module by its display name.
+
+```js
+Discord.find_module.by_props(MODULEPROP_str);
+```
+Finds a Discord webpack module by its properties. Similar to the BetterDiscord API command to find a module by its properties.
+
+```js
+Discord.experimental.send_client_side_message(MESSAGE_str, EMBED_json_optionalparam);
+```
+Sends a client side message. Similar to Clyde messages, but with you as the author.
+
+```js
+Discord.experimental.send_clyde_message(MESSAGE_str);
+```
+Sends a message through Clyde; only you can see it. Self-explanatory?
+
+```js
+Discord.experimental.silent_typing.enable();
+```
+Makes it so other users can't see the `••• User is typing...` message for you. Blatant clone of BetterDiscord's silent typing plugin.
+
+```js
+Discord.experimental.silent_typing.disable();
+```
+~~Disables the silent typing "plugin."~~ No clue how to make it "disable" since right now it's just an "instead" patch on the typing event, so it just tells you through `Discord.Logger.Log();` that you have to reload to make it go away.
+
+```js
+Discord.experimental.staff_mode.enable();
+```
+Patches Discord's webpack in a way that makes them think you're a dev (client-side patch). Gives access to `Experiments` and stuff.
+
+```js
+Discord.experimental.staff_mode.disable();
+```
+Disables the staff mode patch; now you're just a "regular user."
+
+```js
+Discord.experimental.nsfw_allowed.enable();
+```
+Allows access to NSFW channels on an account whose known age is below eighteen.
+
+```js
+Discord.experimental.nsfw_allowed.disable();
+```
+Disables the access to NSFW channels; now you can't see p*rn.
+
+```js
+Discord.experimental.amoled_dark_mode.enable();
+```
+Injects [LuckFire's AmoledCord](https://github.com/LuckFire/amoled-cord) into the page; now you have ultra dark mode on PC!
+
+```js
+Discord.experimental.amoled_dark_mode.disable();
+```
+~~Disables the amoled dark theme.~~ No clue how to undo CSS injection so it just tells you to reload or whatever.
+
+## "client" Object
 ```js
 await client.get_token();
 ```
-gets the current session's token; has two fallbacks if a `localStorage` grab doesnt work, so this function basically always works.
-```js
-await client.get_userid();
-```
-gets the userid (optional argument of token string); makes a get request to `...@me...` and returns the token. note that it's an async function due to it being a web request and futures exist and stuff
-```js
-client.send_message("message ez", CHANNELID); 
-```
-sends a message in a guild's channel (doesn't work in dms or group messages, currently. also, if you're sending the message with the on_message event, you can just say message.channel_id for the channelid var)
-```js
-client.delete_message(message_obj); // deletes a message, works best in the client.on_message() event so you can say `client.delete_message(message);` ykyk
-```
-deletes a message (doesn't work if you don't have sufficient permissions!)
-```js
-client.run('token', SOCKET_LOGGING=false);
-```
-the `token` argument is optional, as well as the `SOCKET_LOGGING` one. the token defaults to your token, and the socket logging to false. this function runs the selfbot; make sure to have the below code before you try and run the selfbot so it'll actually respond! (usually you can just say client.run(); if you have the `client.token` defined as `await client.get_token();`
-```js
-client.on_message = async function(message) {
-  // code here...
-}
-```
-on message event; the code inside the function is ran when a message sends.
-```js
-client.on_ready = async function() {
-  // code here...
-}
-```
-onready event; the code inside the function is ran when the selfbot's ready.
+Asynchronous (await-ed) function to grab the current user's token. Has a couple fallbacks so you'll always get the token, regardless of where you are or what's happening with your browser.
 
-## Experimental
-*see [note](https://github.com/13-05/discord.js-pure/wiki#note)
+```js
+await client.get_userid(TOKEN_str_optionalparam);
+```
+Fetches the UserID of a specific token. If no token is provided, it falls back to the `client.token` variable, which should **always be defined in a selfbot using this library.**
 
+```js
+await client.send_message(MESSAGE_str, CHANNELID_str, TOKEN_str_optionalparam);
+```
+Sends a message in a specific channel. If no token is provided, it falls back to the `client.token` variable, which should **always be defined in a selfbot using this library.**
 
-TL;DR: experimental functions are funcs that are either only client-side or don't currently work.
+```js
+client.delete_message(MESSAGE_obj, TOKEN_str_optionalparam);
+```
+Deletes a specific message. If no token is provided, it falls back to the `client.token` variable, which should **always be defined in a selfbot using this library.**
 
+```js
+client.get_current_user(TOKEN_str_optionalparam);
+```
+Gets the current user's `USERNAME#DISCRIMINATOR` string. If no token is provided, it falls back to the `client.token` variable, which should **always be defined in a selfbot using this library.**
 
-All experimental functions are part of the `Discord.experimental` object. Usage below:
 ```js
-let discord = Discord;
-discord.experimental.EXPERIMENTAL_FUNCTION_NAME_HERE.enable(); // to enable
-discord.experimental.EXPERIMENTAL_FUNCTION_NAME_HERE.disable(); // to disable!
+client.run(TOKEN_str_optionalparam);
 ```
-### All Experimental Functions
-```js
-staff_mode
-```
-enables staff stuff in settings. credit: https://gist.github.com/MPThLee/3ccb554b9d882abc6313330e38e5dfaa
-```js
-nsfw_allowed
-```
-gives access to nsfw channels on an account whose known age is < 18.
-```js
-amoled_dark_mode
-```
-enables an amoled dark theme port for pc! (CREDIT: [LuckFire's AmoledCORD](https://github.com/LuckFire/amoled-cord))
-```js
-silent_typing
-```
-stops other users from seeing that you're typing while you type!
-```js
-disable_discord_tracking
-```
-stops discord from posting to `/track` and `/science` with your userdata! ofc doesnt disable *all* tracking discord does, but disables whichever ones it uses the most.
-```js
-send_client_side_message
-```
-sends a discord message that only you can see
-
-## Discord Module Editing & Access
-The below function can be used to edit Discord default modules (after you inject the [minified version of this library](https://raw.githubusercontent.com/13-05/discord.js-pure/main/inspect-console/minified.js)!):
-```js
-Discord.find_module.BY_WHAT("MODULENAME").MODULEPROPERTY();
-```
-`BY_WHAT` should be replaced with either `by_props` or `by_display_name`; if one returns undefined, try the other. if both return undefined, the module doesnt exist.
-An example:
-```js
-Discord.find_module.by_props("getToken").getToken(); // discord default module and function to return token, likely used in gateways and such...
-```
-This function accesses the `getToken` default Discord module by its name and runs the `getToken();` function inside that module. This works for every module, and is how many of the `Discord.experimental` functions work!
-
-## Sending Messages As Clyde...
-Alright, so there's a builtin function to do this, *though*, it doesn't let you send Clyde embeds ~~yet~~ and probably never will. So, here's how you can send Clyde messages n stuff.
-
-Sending a normal, "text" message:
-```js
-Discord.experimental.send_clyde_message("yay im a text-based message weow bro");
-```
-
-Sending a message with embeds:
-```js
-Discord.find_module.by_display_name('sendBotMessage').sendBotMessage(Discord.find_module.by_display_name('getLastSelectedChannelId', 'getChannelId').getChannelId(),"",[{"title":"title","description":"description here","color":"11111111111111111111111"}]) // no clue what system discord uses for their colors lmfao, i just typed numbers until i got (based) red.
-```
-
-###### soo yea
-
-###### lord i need to document way more webpack modules
+Runs the selfbot! If no token is provided, it falls back to the `client.token` variable, which should **always be defined in a selfbot using this library.**
