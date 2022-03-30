@@ -3,6 +3,10 @@
 
 ## "Discord" Object
 ```js
+Discord.load_required_variables();
+```
+Loads the `client.token` and `client.user` variables.
+```js
 Discord.portal.link(HOST_CHANNEL_ID_str, HOOK_CHANNEL_ID_str, WEBHOOK_URL_str, YOUR_TOKEN_str, YOUR_USERID_str);
 ```
 Binds/bridges two Discord channels; if you send messages in the `HOOK_CHANNEL`, they send to the `HOST_CHANNEL`, and messages sent from the `HOST_CHANNEL` are received in the `HOOK_CHANNEL`, using webhooks.
