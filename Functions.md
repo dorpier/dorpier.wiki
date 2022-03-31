@@ -3,9 +3,9 @@
 
 ## "Discord" Object
 ```js
-Discord.load_required_variables();
+await Discord.load_required_variables();
 ```
-Loads the `client.token` and `client.user` variables.
+Asynchronous (await-ed) function that loads the `client.token` and `client.user` variables.
 ```js
 Discord.portal.link(HOST_CHANNEL_ID_str, HOOK_CHANNEL_ID_str, WEBHOOK_URL_str, YOUR_TOKEN_str, YOUR_USERID_str);
 ```
@@ -44,12 +44,12 @@ Logs a certain message with the prefix `[Discord.JS-Pure] (LOGGER)` (the prefix 
 ```js
 Discord.find_module.by_display_name(MODULENAME_str);
 ```
-Finds a Discord webpack module by its display name. Similar to the BetterDiscord API command to find a module by its display name.
+Finds a Discord webpack module ([hidden disc documentation](https://github.com/13-05/hidden-disc-docs#discords-api-frontend-a-custom-webpack-implementation) for the uninitiated) by its display name. Similar to the BetterDiscord API command to find a module by its display name.
 
 ```js
 Discord.find_module.by_props(MODULEPROP_str);
 ```
-Finds a Discord webpack module by its properties. Similar to the BetterDiscord API command to find a module by its properties.
+Finds a Discord webpack module ([hidden disc documentation](https://github.com/13-05/hidden-disc-docs#discords-api-frontend-a-custom-webpack-implementation) for the uninitiated) by its properties. Similar to the BetterDiscord API command to find a module by its properties.
 
 ```js
 Discord.experimental.send_client_side_message(MESSAGE_str, EMBED_json_optionalparam);
@@ -105,7 +105,7 @@ Discord.experimental.amoled_dark_mode.disable();
 ```js
 await client.get_token();
 ```
-Asynchronous (await-ed) function to grab the current user's token. Has a couple fallbacks so you'll always get the token, regardless of where you are or what's happening with your browser.
+Asynchronous (await-ed) function to grab the current user's token. Has a couple fallbacks so you'll always get the token, regardless of where you are or what's happening with your browser. Used internally by `Discord.load_required_variables();`
 
 ```js
 await client.get_userid(TOKEN_str_optionalparam);
@@ -125,9 +125,9 @@ Deletes a specific message. If no token is provided, it falls back to the `clien
 ```js
 client.get_current_user(TOKEN_str_optionalparam);
 ```
-Gets the current user's `USERNAME#DISCRIMINATOR` string. If no token is provided, it falls back to the `client.token` variable, which should **always be defined in a selfbot using this library.**
+Gets the current user's `USERNAME#DISCRIMINATOR` string. If no token is provided, it falls back to the `client.token` variable, which should **always be defined in a selfbot using this library.** Used internally by `Discord.load_required_variables();`
 
 ```js
-client.run(TOKEN_str_optionalparam);
+client.run(TOKEN_str_optionalparam, SOCKET_LOGGING_boolean_optionalparam);
 ```
-Runs the selfbot! If no token is provided, it falls back to the `client.token` variable, which should **always be defined in a selfbot using this library.**
+Runs the selfbot! If no token is provided, it falls back to the `client.token` variable, which should **always be defined in a selfbot using this library.** If no value is provided for the `SOCKET_LOGGING`, it falls back to `false`.
