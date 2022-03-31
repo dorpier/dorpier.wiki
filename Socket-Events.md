@@ -1,5 +1,14 @@
-# Connection Socket Events
-During a connection to Discord's WebSocket, events are sent indicating what has happened. Here are the known & most *useful/important* socket messages sent by the API:
+# Discord Socket Events
+During a connection to Discord's WebSocket, events are sent indicating what has happened. To log these in your console, paste [the minified version of Discord.JS-Pure](https://raw.githubusercontent.com/13-05/discord.js-pure/main/inspect-console/minified.js), and then paste the below code example:
+```js
+Discord.Logger.disable(); Discord.load_required_variables(); client.run(client.token, SOCKET_LOGGING=true);
+```
+Once you do so, you should see events like these logged in your console:
+
+![image](https://user-images.githubusercontent.com/64506392/161027026-e55a8514-b00f-4027-8d19-a31f92485061.png)
+
+If that's the case, you're good to go! Now, every socket event will be logged for you to see.
+## Known Socket Messages
 ```js
 "READY" // the socket is ready for you to collect the session id and such. no functions are triggered by this.
 
