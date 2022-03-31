@@ -1,7 +1,7 @@
 # Discord Socket Events
 During a connection to Discord's WebSocket, events are sent indicating what has happened. To log these in your console, paste [the minified version of Discord.JS-Pure](https://raw.githubusercontent.com/13-05/discord.js-pure/main/inspect-console/minified.js), and then paste the below code example:
 ```js
-Discord.Logger.disable(); Discord.load_required_variables(); client.run(client.token, SOCKET_LOGGING=true);
+Discord.Logger.disable(); await Discord.load_required_variables(); client.run(client.token, SOCKET_LOGGING=true);
 ```
 Once you do so, you should see events like these logged in your console:
 
