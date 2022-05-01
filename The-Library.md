@@ -369,7 +369,7 @@ Discord.amoledDarkMode
 Discord.amoledDarkMode.enable
 ```
 - Function
-- Injects an AMOLED mode desktop port
+- Injects an AMOLED mode desktop port (Credit goes to [LuckFire's AMOLEDcord Theme](https://github.com/LuckFire/amoled-cord/blob/main/src/support/compiled.css)!)
 - `()`
 
 ```js
