@@ -191,6 +191,13 @@ Discord.findModule.byProps
 - `(modulePropertyName)`
 
 ```js
+Discord.findModule.asFunction
+```
+- Function
+- Runs a provided Discord internal webpack module function based on the provided name
+- `(fnNameStr, [fnArg1, fnArg2])` (NOTE: the `fnArgs` are optional. if the function requires no arguments, just specify the function name when calling it through `asFunction`.)
+
+```js
 Discord.findAllModules
 ```
 - Function
